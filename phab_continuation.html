@@ -1,472 +1,1154 @@
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-phab-coral/20 rounded-full flex items-center justify-center text-phab-coral font-bold">R</div>
-                        <div>
-                            <div class="font-semibold text-sm">Rohit Mehta</div>
-                            <div class="text-xs text-gray-500">Verified Buyer</div>
-                        </div>
-                    </div>
-                </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBH - To Be Honest | Real Ingredients. Nothing Hidden.</title>
+<meta name="description" content="TBH Crunchies - 100% real vegetable snacks. Vacuum cooked, 50% less oil, gluten-free & vegan.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            fontFamily: { sans: ['Inter','sans-serif'], display: ['Playfair Display','serif'] },
+            colors: {
+                tbh: { gold:'#D4A843', dark:'#1A1A1A', charcoal:'#2D2D2D', cream:'#F5F0E8', sage:'#8B9A7D', coral:'#E07A5F', purple:'#6B4C7A', banana:'#E8C547', jackfruit:'#F4A261' }
+            }
+        }
+    }
+}
+</script>
+<style>
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.grain-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+.product-card { transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.product-card:hover { transform: translateY(-12px); }
+.product-card:hover .product-img { transform: scale(1.08) rotate(-2deg); }
+.product-img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.marquee-track { display: flex; animation: marquee 30s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.floating-whatsapp { animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.badge-pulse { animation: pulse-badge 2s ease-in-out infinite; }
+@keyframes pulse-badge { 0%, 100% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(212, 168, 67, 0); } }
+.scroll-indicator { animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+.cart-sidebar { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.cart-sidebar.open { transform: translateX(0); }
+.overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.overlay.active { opacity: 1; pointer-events: all; }
+input:focus, textarea:focus, select:focus { outline: none; box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.3); }
+.testimonial-card { transition: all 0.4s ease; }
+.testimonial-card:hover { transform: scale(1.02); }
+.feature-icon { transition: all 0.3s ease; }
+.feature-card:hover .feature-icon { transform: rotate(10deg) scale(1.1); }
+.quantity-btn { transition: all 0.2s ease; }
+.quantity-btn:active { transform: scale(0.9); }
+.btn-primary { background: linear-gradient(135deg, #D4A843 0%, #B8923A 100%); transition: all 0.3s ease; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212, 168, 67, 0.3); }
+.btn-primary:active { transform: translateY(0); }
+.section-reveal { opacity: 0; transform: translateY(40px); }
+.cursor-dot { width: 8px; height: 8px; background: #D4A843; border-radius: 50%; position: fixed; pointer-events: none; z-index: 99999; transition: transform 0.1s ease; }
+.cursor-ring { width: 40px; height: 40px; border: 1px solid rgba(212, 168, 67, 0.5); border-radius: 50%; position: fixed; pointer-events: none; z-index: 99998; transition: transform 0.15s ease, width 0.3s, height 0.3s; }
+@media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+.spotlight { background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(212,168,67,0.08) 0%, transparent 50%); }
+.filter-btn.active { background: #1A1A1A; color: white; border-color: #1A1A1A; }
+</style>
+<base target="_blank">
+</head>
+<body class="bg-tbh-cream text-tbh-dark font-sans antialiased overflow-x-hidden">
+<div class="grain-overlay"></div>
+<div class="cursor-dot hidden md:block" id="cursorDot"></div>
+<div class="cursor-ring hidden md:block" id="cursorRing"></div>
 
-                <div class="p-8 rounded-3xl bg-gray-900/50 border border-gray-800 hover:border-phab-teal/30 transition-all reveal-section">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i data-lucide="star" class="w-5 h-5 text-phab-gold fill-current"></i>
-                        <i data-lucide="star" class="w-5 h-5 text-phab-gold fill-current"></i>
-                        <i data-lucide="star" class="w-5 h-5 text-phab-gold fill-current"></i>
-                        <i data-lucide="star" class="w-5 h-5 text-phab-gold fill-current"></i>
-                        <i data-lucide="star" class="w-5 h-5 text-phab-gold fill-current"></i>
-                    </div>
-                    <p class="text-gray-300 mb-6 leading-relaxed">"The Cookies & Cream wafer is my go-to pre-workout snack. 10g protein, zero sugar, and it actually tastes like a real wafer. Phab nailed it."</p>
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center text-purple-400 font-bold">K</div>
-                        <div>
-                            <div class="font-semibold text-sm">Karan Patel</div>
-                            <div class="text-xs text-gray-500">Gym Regular</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<a href="#hero" class="flex items-center gap-3 group">
+<div class="w-12 h-12 rounded-full bg-tbh-dark flex items-center justify-center border-2 border-tbh-gold">
+<span class="text-tbh-gold font-bold text-lg tracking-tight">TBH</span>
+</div>
+<div class="hidden sm:block">
+<p class="text-sm font-bold tracking-widest uppercase text-tbh-dark group-hover:text-tbh-gold transition-colors">To Be Honest</p>
+<p class="text-xs text-gray-500 tracking-wide">Real Ingredients. Nothing Hidden.</p>
+</div>
+</a>
+<div class="hidden lg:flex items-center gap-8">
+<a href="#products" class="text-sm font-medium text-gray-600 hover:text-tbh-gold transition-colors tracking-wide">Shop</a>
+<a href="#story" class="text-sm font-medium text-gray-600 hover:text-tbh-gold transition-colors tracking-wide">Our Story</a>
+<a href="#why-tbh" class="text-sm font-medium text-gray-600 hover:text-tbh-gold transition-colors tracking-wide">Why TBH</a>
+<a href="#reviews" class="text-sm font-medium text-gray-600 hover:text-tbh-gold transition-colors tracking-wide">Reviews</a>
+<a href="#contact" class="text-sm font-medium text-gray-600 hover:text-tbh-gold transition-colors tracking-wide">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button onclick="toggleCart()" class="relative p-2 hover:bg-black/5 rounded-full transition-colors">
+<i data-lucide="shopping-bag" class="w-5 h-5 text-tbh-dark"></i>
+<span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 bg-tbh-gold text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+</button>
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20I%20want%20to%20order%20some%20crunchies" target="_blank" class="hidden sm:flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105">
+<i data-lucide="message-circle" class="w-4 h-4"></i>
+<span>Order on WhatsApp</span>
+</a>
+<button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:bg-black/5 rounded-full transition-colors">
+<i data-lucide="menu" class="w-6 h-6 text-tbh-dark"></i>
+</button>
+</div>
+</div>
+</div>
+</nav>
 
-            <div class="mt-12 text-center reveal-section">
-                <div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-phab-teal/10 border border-phab-teal/20 text-phab-teal font-semibold">
-                    <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    4.8/5 Average Rating — 50,000+ Reviews
-                </div>
-            </div>
-        </div>
-    </section>
+<div id="mobileMenu" class="fixed inset-0 bg-tbh-cream z-40 transform translate-x-full transition-transform duration-500 lg:hidden">
+<div class="flex flex-col h-full p-8 pt-24">
+<a href="#products" onclick="closeMobileMenu()" class="text-2xl font-display font-semibold text-tbh-dark py-4 border-b border-gray-200">Shop</a>
+<a href="#story" onclick="closeMobileMenu()" class="text-2xl font-display font-semibold text-tbh-dark py-4 border-b border-gray-200">Our Story</a>
+<a href="#why-tbh" onclick="closeMobileMenu()" class="text-2xl font-display font-semibold text-tbh-dark py-4 border-b border-gray-200">Why TBH</a>
+<a href="#reviews" onclick="closeMobileMenu()" class="text-2xl font-display font-semibold text-tbh-dark py-4 border-b border-gray-200">Reviews</a>
+<a href="#contact" onclick="closeMobileMenu()" class="text-2xl font-display font-semibold text-tbh-dark py-4 border-b border-gray-200">Contact</a>
+<div class="mt-auto">
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20I%20want%20to%20order%20some%20crunchies" target="_blank" class="flex items-center justify-center gap-2 bg-green-500 text-white px-6 py-4 rounded-full text-lg font-medium w-full">
+<i data-lucide="message-circle" class="w-5 h-5"></i>Order on WhatsApp
+</a>
+</div>
+</div>
+</div>
 
-    <!-- CTA Section -->
-    <section class="py-24 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-phab-teal/10 via-transparent to-phab-coral/5"></div>
-        <div class="max-w-5xl mx-auto px-6 lg:px-12 text-center relative z-10">
-            <div class="reveal-section">
-                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black mb-6">
-                    Ready to <span class="liquid-text">Cheat</span><br>
-                    <span class="text-white">Without Guilt?</span>
-                </h2>
-                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-                    Join 50,000+ Indians who have made the switch. Free shipping on orders above Rs.499.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <button onclick="scrollToProducts()" class="px-10 py-5 bg-phab-teal text-phab-dark rounded-full font-bold text-lg hover:bg-phab-cyan transition-all btn-pulse inline-flex items-center justify-center gap-2">
-                        Shop Now
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                    </button>
-                    <a href="https://www.getphab.com" target="_blank" class="px-10 py-5 border border-white/20 rounded-full font-semibold hover:bg-white/10 transition-all inline-flex items-center justify-center gap-2">
-                        Visit Official Store
-                        <i data-lucide="external-link" class="w-5 h-5"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<div id="cartOverlay" class="overlay fixed inset-0 bg-black/50 z-50" onclick="toggleCart()"></div>
+<div id="cartSidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl flex flex-col">
+<div class="flex items-center justify-between p-6 border-b">
+<h2 class="text-xl font-display font-bold text-tbh-dark">Your Cart</h2>
+<button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+</div>
+<div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+<div id="cartFooter" class="p-6 border-t bg-gray-50 hidden">
+<div class="flex justify-between mb-2"><span class="text-gray-600">Subtotal</span><span id="cartSubtotal" class="font-semibold">Rs. 0</span></div>
+<div class="flex justify-between mb-4"><span class="text-gray-600">Shipping</span><span class="text-green-600 font-medium">Free</span></div>
+<div class="flex justify-between mb-6 text-lg font-bold"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20I%20want%20to%20place%20an%20order" id="whatsappCheckoutBtn" target="_blank" class="btn-primary w-full py-4 rounded-full text-white font-semibold text-center block flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i>Checkout via WhatsApp</a>
+<p class="text-xs text-gray-500 text-center mt-3">We will confirm your order on WhatsApp within minutes</p>
+</div>
+<div id="emptyCart" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+<div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4"><i data-lucide="shopping-bag" class="w-8 h-8 text-gray-400"></i></div>
+<h3 class="text-lg font-semibold text-gray-800 mb-2">Your cart is empty</h3>
+<p class="text-gray-500 text-sm mb-6">Add some crunchies to get started!</p>
+<button onclick="toggleCart(); scrollToSection('products')" class="btn-primary px-8 py-3 rounded-full text-white font-medium">Start Shopping</button>
+</div>
+</div>
 
-    <!-- Footer -->
-    <footer class="border-t border-gray-800 bg-phab-dark/50 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
-            <div class="grid md:grid-cols-4 gap-12">
-                <div class="md:col-span-2">
-                    <div class="text-3xl font-black mb-4">phab</div>
-                    <p class="text-gray-400 max-w-md mb-6">
-                        India's tastiest protein. Built with passion, crafted with nostalgia, and designed for the health-conscious Indian who refuses to compromise on taste.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-phab-teal hover:text-phab-dark transition-all">
-                            <i data-lucide="instagram" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-phab-teal hover:text-phab-dark transition-all">
-                            <i data-lucide="twitter" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-phab-teal hover:text-phab-dark transition-all">
-                            <i data-lucide="facebook" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-phab-teal hover:text-phab-dark transition-all">
-                            <i data-lucide="youtube" class="w-5 h-5"></i>
-                        </a>
-                    </div>
-                </div>
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-tbh-cream">
+<div class="absolute inset-0 spotlight" id="heroSpotlight"></div>
+<div class="absolute top-20 left-10 w-64 h-64 bg-tbh-gold/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-20 right-10 w-96 h-96 bg-tbh-coral/10 rounded-full blur-3xl"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-tbh-sage/5 rounded-full blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 bg-tbh-dark text-tbh-gold px-4 py-2 rounded-full text-sm font-medium">
+<span class="w-2 h-2 bg-tbh-gold rounded-full badge-pulse"></span>33.7K+ Happy Snackers on Instagram
+</div>
+<h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-tbh-dark leading-[1.1]">To Be <span class="text-tbh-gold italic">Honest</span>,<br>Most Brands<br>Cannot Say That.</h1>
+<p class="text-lg sm:text-xl text-gray-600 max-w-lg leading-relaxed">100% real vegetables. Vacuum cooked with 50% less oil. Gluten-free. Vegan. No hidden ingredients, no compromises.</p>
+<div class="flex flex-wrap gap-4">
+<button onclick="scrollToSection('products')" class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-lg flex items-center gap-2"><span>Shop Crunchies</span><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20Tell%20me%20more%20about%20your%20crunchies" target="_blank" class="px-8 py-4 rounded-full border-2 border-tbh-dark text-tbh-dark font-semibold text-lg hover:bg-tbh-dark hover:text-white transition-all flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i><span>Chat on WhatsApp</span></a>
+</div>
+<div class="flex flex-wrap gap-6 pt-4">
+<div class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="leaf" class="w-5 h-5 text-tbh-sage"></i><span>100% Real Veggies</span></div>
+<div class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="droplets" class="w-5 h-5 text-blue-400"></i><span>50% Less Oil</span></div>
+<div class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="shield-check" class="w-5 h-5 text-tbh-gold"></i><span>Gluten-Free</span></div>
+<div class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="heart" class="w-5 h-5 text-tbh-coral"></i><span>Vegan Friendly</span></div>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="relative w-full aspect-square max-w-lg mx-auto">
+<div class="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl">
+<img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=800&q=80" alt="TBH Crunchies" class="w-full h-full object-cover" id="heroProductImg">
+</div>
+<div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl transform rotate-6 hover:rotate-0 transition-transform duration-300">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i></div>
+<div><p class="text-xs text-gray-500">Verified</p><p class="text-sm font-bold text-tbh-dark">Gluten-Free</p></div>
+</div>
+</div>
+<div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-4 shadow-xl transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5 text-orange-600"></i></div>
+<div><p class="text-xs text-gray-500">Process</p><p class="text-sm font-bold text-tbh-dark">Vacuum Cooked</p></div>
+</div>
+</div>
+<div class="absolute top-1/2 -right-8 bg-tbh-gold rounded-2xl p-4 shadow-xl transform translate-y-[-50%]"><p class="text-2xl font-bold text-white">6</p><p class="text-xs text-white/80">Amazing<br>Flavors</p></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
+<div class="w-6 h-10 border-2 border-tbh-dark/30 rounded-full flex justify-center pt-2"><div class="w-1.5 h-3 bg-tbh-dark/50 rounded-full animate-bounce"></div></div>
+</div>
+</section>
 
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Products</h4>
-                    <ul class="space-y-3 text-gray-400">
-                        <li><a href="#products" class="hover:text-phab-teal transition-colors">Cheat Bars</a></li>
-                        <li><a href="#products" class="hover:text-phab-teal transition-colors">Protein Bars</a></li>
-                        <li><a href="#products" class="hover:text-phab-teal transition-colors">Milkshakes</a></li>
-                        <li><a href="#products" class="hover:text-phab-teal transition-colors">Wafers</a></li>
-                        <li><a href="#products" class="hover:text-phab-teal transition-colors">Pocket Protein</a></li>
-                    </ul>
-                </div>
+<div class="bg-tbh-dark py-4 overflow-hidden">
+<div class="marquee-track whitespace-nowrap">
+<span class="text-tbh-gold text-sm font-medium tracking-widest uppercase mx-8">Real Ingredients - Nothing Hidden - Vacuum Cooked - 50% Less Oil - Gluten-Free - Vegan - 100% Real Vegetables - No Preservatives - Honest Snacking - </span>
+<span class="text-tbh-gold text-sm font-medium tracking-widest uppercase mx-8">Real Ingredients - Nothing Hidden - Vacuum Cooked - 50% Less Oil - Gluten-Free - Vegan - 100% Real Vegetables - No Preservatives - Honest Snacking - </span>
+<span class="text-tbh-gold text-sm font-medium tracking-widest uppercase mx-8">Real Ingredients - Nothing Hidden - Vacuum Cooked - 50% Less Oil - Gluten-Free - Vegan - 100% Real Vegetables - No Preservatives - Honest Snacking - </span>
+<span class="text-tbh-gold text-sm font-medium tracking-widest uppercase mx-8">Real Ingredients - Nothing Hidden - Vacuum Cooked - 50% Less Oil - Gluten-Free - Vegan - 100% Real Vegetables - No Preservatives - Honest Snacking - </span>
+</div>
+</div>
 
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Company</h4>
-                    <ul class="space-y-3 text-gray-400">
-                        <li><a href="#story" class="hover:text-phab-teal transition-colors">Our Story</a></li>
-                        <li><a href="#nutrition" class="hover:text-phab-teal transition-colors">Why Phab?</a></li>
-                        <li><a href="#" class="hover:text-phab-teal transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-phab-teal transition-colors">Careers</a></li>
-                        <li><a href="#" class="hover:text-phab-teal transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
+<section id="products" class="py-24 bg-white relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16 section-reveal">
+<span class="text-tbh-gold text-sm font-semibold tracking-widest uppercase mb-4 block">Our Collection</span>
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-tbh-dark mb-6">Honest Crunchies</h2>
+<p class="text-gray-600 max-w-2xl mx-auto text-lg">Every bite is a promise. Made from 100% real fruits and vegetables, vacuum cooked to perfection with 50% less oil than regular chips.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-3 mb-12 section-reveal">
+<button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full border-2 border-tbh-dark text-sm font-medium transition-all" data-filter="all">All Flavors</button>
+<button onclick="filterProducts('spicy')" class="filter-btn px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 hover:border-tbh-coral hover:text-tbh-coral text-sm font-medium transition-all" data-filter="spicy">Spicy</button>
+<button onclick="filterProducts('tangy')" class="filter-btn px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 hover:border-tbh-gold hover:text-tbh-gold text-sm font-medium transition-all" data-filter="tangy">Tangy</button>
+<button onclick="filterProducts('classic')" class="filter-btn px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 hover:border-tbh-sage hover:text-tbh-sage text-sm font-medium transition-all" data-filter="classic">Classic</button>
+</div>
+<div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+</div>
+</section>
 
-            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="text-gray-500 text-sm">
-                    &copy; 2026 Phab Nutrition Pvt. Ltd. All rights reserved.
-                </div>
-                <div class="flex gap-6 text-sm text-gray-500">
-                    <a href="#" class="hover:text-phab-teal transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-phab-teal transition-colors">Terms of Service</a>
-                    <a href="#" class="hover:text-phab-teal transition-colors">Shipping Policy</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+<section id="why-tbh" class="py-24 bg-tbh-cream relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-tbh-dark/5 skew-x-12 transform translate-x-1/4"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="section-reveal">
+<span class="text-tbh-gold text-sm font-semibold tracking-widest uppercase mb-4 block">Why Choose Us</span>
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-tbh-dark mb-6">The TBH<br>Difference</h2>
+<p class="text-gray-600 text-lg leading-relaxed">We do not just make snacks. We make honest snacks. Every pack tells the truth about what is inside because we believe you deserve to know exactly what you are eating.</p>
+</div>
+<div class="grid sm:grid-cols-2 gap-6">
+<div class="feature-card bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all section-reveal">
+<div class="feature-icon w-12 h-12 bg-tbh-gold/10 rounded-xl flex items-center justify-center mb-4"><i data-lucide="scan" class="w-6 h-6 text-tbh-gold"></i></div>
+<h3 class="font-bold text-tbh-dark mb-2">Vacuum Cooked</h3>
+<p class="text-sm text-gray-600">Our unique vacuum cooking technology locks in nutrients while using 50% less oil.</p>
+</div>
+<div class="feature-card bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all section-reveal">
+<div class="feature-icon w-12 h-12 bg-tbh-sage/10 rounded-xl flex items-center justify-center mb-4"><i data-lucide="carrot" class="w-6 h-6 text-tbh-sage"></i></div>
+<h3 class="font-bold text-tbh-dark mb-2">100% Real Veggies</h3>
+<p class="text-sm text-gray-600">No powders, no concentrates. Just real fruits and vegetables you can actually taste.</p>
+</div>
+<div class="feature-card bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all section-reveal">
+<div class="feature-icon w-12 h-12 bg-tbh-coral/10 rounded-xl flex items-center justify-center mb-4"><i data-lucide="heart-pulse" class="w-6 h-6 text-tbh-coral"></i></div>
+<h3 class="font-bold text-tbh-dark mb-2">High in Fiber</h3>
+<p class="text-sm text-gray-600">Retains 90% of nutritional value. High fiber content keeps you full and satisfied.</p>
+</div>
+<div class="feature-card bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all section-reveal">
+<div class="feature-icon w-12 h-12 bg-tbh-purple/10 rounded-xl flex items-center justify-center mb-4"><i data-lucide="ban" class="w-6 h-6 text-tbh-purple"></i></div>
+<h3 class="font-bold text-tbh-dark mb-2">No Nasties</h3>
+<p class="text-sm text-gray-600">Zero artificial colors, flavors, or preservatives. Gluten-free and vegan certified.</p>
+</div>
+</div>
+</div>
+<div class="relative section-reveal">
+<div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]">
+<img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=800&q=80" alt="Fresh vegetables" class="w-full h-full object-cover">
+<div class="absolute inset-0 bg-gradient-to-t from-tbh-dark/60 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8">
+<div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-tbh-gold rounded-full flex items-center justify-center"><span class="text-white font-bold text-lg">90%</span></div>
+<div><p class="font-bold text-tbh-dark">Nutrients Retained</p><p class="text-sm text-gray-500">vs deep-fried chips</p></div>
+</div>
+<div class="w-full bg-gray-200 rounded-full h-2"><div class="bg-tbh-gold h-2 rounded-full" style="width: 90%"></div></div>
+</div>
+</div>
+</div>
+<div class="absolute -top-6 -right-6 bg-white rounded-2xl p-4 shadow-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center"><i data-lucide="trending-down" class="w-5 h-5 text-red-500"></i></div>
+<div><p class="text-xs text-gray-500">Oil Content</p><p class="text-lg font-bold text-tbh-dark">-50%</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Video Modal -->
-    <div id="video-modal" class="fixed inset-0 bg-black/90 z-[70] hidden items-center justify-center p-6">
-        <div class="relative w-full max-w-4xl">
-            <button onclick="closeVideoModal()" class="absolute -top-12 right-0 p-2 text-white hover:text-phab-teal transition-colors">
-                <i data-lucide="x" class="w-8 h-8"></i>
-            </button>
-            <div class="aspect-video bg-gray-900 rounded-2xl flex items-center justify-center">
-                <div class="text-center">
-                    <i data-lucide="play-circle" class="w-20 h-20 text-phab-teal mx-auto mb-4"></i>
-                    <p class="text-gray-400">Brand Story Video Coming Soon</p>
-                </div>
-            </div>
-        </div>
-    </div>
+<section id="story" class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="relative section-reveal">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="rounded-2xl overflow-hidden shadow-lg aspect-[3/4]">
+<img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600&q=80" alt="Healthy snacking" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+</div>
+<div class="rounded-2xl overflow-hidden shadow-lg aspect-square bg-tbh-gold/10 flex items-center justify-center">
+<div class="text-center p-6"><p class="text-4xl font-display font-bold text-tbh-gold">858+</p><p class="text-sm text-gray-600 mt-1">Posts on Instagram</p></div>
+</div>
+</div>
+<div class="space-y-4 pt-8">
+<div class="rounded-2xl overflow-hidden shadow-lg aspect-square">
+<img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&q=80" alt="Fresh ingredients" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+</div>
+<div class="rounded-2xl overflow-hidden shadow-lg aspect-[3/4]">
+<img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=600&q=80" alt="Healthy lifestyle" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-8 section-reveal">
+<span class="text-tbh-gold text-sm font-semibold tracking-widest uppercase">Our Story</span>
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-tbh-dark leading-tight">Born from a Simple<br><span class="text-tbh-gold italic">Question</span></h2>
+<div class="space-y-6 text-gray-600 leading-relaxed text-lg">
+<p>To be honest? That is not just our name, it is our philosophy. In a world where snack labels read like chemistry experiments, we asked: <strong class="text-tbh-dark">Why cannot snacks be honest?</strong></p>
+<p>TBH was born from a frustration with hidden ingredients, misleading claims, and snacks that sacrifice health for taste. We set out to create something different, snacks that are as transparent as they are delicious.</p>
+<p>Using cutting-edge vacuum cooking technology, we transform real fruits and vegetables into crispy, crave-worthy crunchies. No deep frying, no artificial anything. Just honest ingredients, honest processes, and honestly amazing flavor.</p>
+</div>
+<div class="flex items-center gap-6 pt-4">
+<div class="text-center"><p class="text-3xl font-display font-bold text-tbh-dark">33.7K</p><p class="text-sm text-gray-500">Followers</p></div>
+<div class="w-px h-12 bg-gray-200"></div>
+<div class="text-center"><p class="text-3xl font-display font-bold text-tbh-dark">6</p><p class="text-sm text-gray-500">Flavors</p></div>
+<div class="w-px h-12 bg-gray-200"></div>
+<div class="text-center"><p class="text-3xl font-display font-bold text-tbh-dark">100%</p><p class="text-sm text-gray-500">Real</p></div>
+</div>
+<a href="https://www.instagram.com/tobehonestfoods" target="_blank" class="inline-flex items-center gap-2 text-tbh-gold font-semibold hover:gap-4 transition-all"><span>Follow us on Instagram</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[80] transform translate-y-20 opacity-0 transition-all duration-300">
-        <div class="bg-phab-teal text-phab-dark px-6 py-4 rounded-2xl font-bold flex items-center gap-3 shadow-2xl">
-            <i data-lucide="check-circle" class="w-5 h-5"></i>
-            <span id="toast-message">Added to cart!</span>
-        </div>
-    </div>
+<section id="reviews" class="py-24 bg-tbh-cream">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16 section-reveal">
+<span class="text-tbh-gold text-sm font-semibold tracking-widest uppercase mb-4 block">Testimonials</span>
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-tbh-dark mb-6">What Snackers Say</h2>
+<p class="text-gray-600 max-w-2xl mx-auto text-lg">Do not just take our word for it. Here is what our community of honest snackers has to say.</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">Finally, a snack that does not make me feel guilty! The Golden Sweet Potato with Peri-Peri is absolutely addictive. I cannot believe these are made with real veggies.</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-gold/20 rounded-full flex items-center justify-center"><span class="text-tbh-gold font-bold text-sm">PS</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Priya Sharma</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">As someone with celiac disease, finding tasty gluten-free snacks is a struggle. TBH crunchies are a game-changer. The Purple Sweet Potato with Pani Puri Masala is my absolute favorite!</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-coral/20 rounded-full flex items-center justify-center"><span class="text-tbh-coral font-bold text-sm">AR</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Amit Rao</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">My kids love these! I love that I can actually read and understand every ingredient on the label. The Sweet Ripe Banana with Amchur and Chilli is surprisingly delicious.</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-sage/20 rounded-full flex items-center justify-center"><span class="text-tbh-sage font-bold text-sm">NK</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Neha Kapoor</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">The vacuum cooking makes such a difference, these are crispy without being greasy. Tangy Chickpea with Chilli and Lime is my go-to evening snack now.</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-purple/20 rounded-full flex items-center justify-center"><span class="text-tbh-purple font-bold text-sm">VP</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Vikram Patel</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">Ordered the variety pack for my office pantry. Everyone is obsessed! The Mixed Sweet Potato with Rock Salt and Pepper is the perfect balance of simple and satisfying.</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-jackfruit/20 rounded-full flex items-center justify-center"><span class="text-tbh-jackfruit font-bold text-sm">SD</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Sanjay Desai</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+<div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm section-reveal">
+<div class="flex items-center gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i><i data-lucide="star" class="w-4 h-4 text-tbh-gold fill-tbh-gold"></i>
+</div>
+<p class="text-gray-700 mb-6 leading-relaxed">The Ripe Jackfruit with Chilli Mango is unlike anything I have ever tasted. Sweet, spicy, and crunchy all at once. TBH has completely changed how I think about healthy snacking.</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tbh-banana/20 rounded-full flex items-center justify-center"><span class="text-tbh-banana font-bold text-sm">RM</span></div>
+<div><p class="font-semibold text-tbh-dark text-sm">Riya Mehta</p><p class="text-xs text-gray-500">Verified Buyer</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-    </div><!-- /page-content -->
+<section class="py-20 bg-tbh-dark relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 left-0 w-full h-full" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23D4A843\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+</div>
+<div class="max-w-4xl mx-auto px-6 text-center relative z-10 section-reveal">
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-white mb-6">Ready to Snack Honestly?</h2>
+<p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Join 33,700+ snackers who have made the switch to honest, real-ingredient crunchies. Your taste buds and your body will thank you.</p>
+<div class="flex flex-wrap justify-center gap-4">
+<button onclick="scrollToSection('products')" class="btn-primary px-10 py-4 rounded-full text-white font-semibold text-lg flex items-center gap-2"><span>Shop Now</span><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20I%27m%20interested%20in%20bulk%20orders" target="_blank" class="px-10 py-4 rounded-full border-2 border-tbh-gold text-tbh-gold font-semibold text-lg hover:bg-tbh-gold hover:text-tbh-dark transition-all flex items-center gap-2"><i data-lucide="package" class="w-5 h-5"></i><span>Bulk Orders</span></a>
+</div>
+</div>
+</section>
 
-    <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
+<section id="contact" class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-16">
+<div class="space-y-8 section-reveal">
+<div>
+<span class="text-tbh-gold text-sm font-semibold tracking-widest uppercase mb-4 block">Get in Touch</span>
+<h2 class="text-4xl sm:text-5xl font-display font-bold text-tbh-dark mb-6">Let's Talk<br>Snacks</h2>
+<p class="text-gray-600 text-lg leading-relaxed">Have questions about our products, bulk orders, or just want to say hi? We would love to hear from you. Reach out via WhatsApp for the fastest response.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-6 h-6 text-green-600"></i></div>
+<div><h3 class="font-semibold text-tbh-dark mb-1">WhatsApp</h3><a href="https://wa.me/917521900880" target="_blank" class="text-gray-600 hover:text-tbh-gold transition-colors">+91 75219 00880</a><p class="text-sm text-gray-400 mt-1">Response within minutes</p></div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="instagram" class="w-6 h-6 text-pink-600"></i></div>
+<div><h3 class="font-semibold text-tbh-dark mb-1">Instagram</h3><a href="https://www.instagram.com/tobehonestfoods" target="_blank" class="text-gray-600 hover:text-tbh-gold transition-colors">@tobehonestfoods</a><p class="text-sm text-gray-400 mt-1">33.7K followers</p></div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="globe" class="w-6 h-6 text-blue-600"></i></div>
+<div><h3 class="font-semibold text-tbh-dark mb-1">Website</h3><a href="https://www.tobehonest.in" target="_blank" class="text-gray-600 hover:text-tbh-gold transition-colors">tobehonest.in</a></div>
+</div>
+</div>
+<div class="bg-tbh-cream rounded-2xl p-6">
+<h3 class="font-semibold text-tbh-dark mb-3">Business Hours</h3>
+<div class="space-y-2 text-sm text-gray-600">
+<div class="flex justify-between"><span>Monday - Friday</span><span class="font-medium">10:00 AM - 7:00 PM</span></div>
+<div class="flex justify-between"><span>Saturday</span><span class="font-medium">11:00 AM - 5:00 PM</span></div>
+<div class="flex justify-between"><span>Sunday</span><span class="font-medium text-tbh-coral">Closed</span></div>
+</div>
+</div>
+</div>
+<div class="bg-tbh-cream rounded-3xl p-8 sm:p-10 section-reveal">
+<h3 class="text-2xl font-display font-bold text-tbh-dark mb-2">Send us a Message</h3>
+<p class="text-gray-600 mb-8">Fill out the form below and we will get back to you on WhatsApp.</p>
+<form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+<div class="grid sm:grid-cols-2 gap-6">
+<div><label class="block text-sm font-medium text-gray-700 mb-2">First Name</label><input type="text" name="firstName" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors" placeholder="John"></div>
+<div><label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label><input type="text" name="lastName" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors" placeholder="Doe"></div>
+</div>
+<div><label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label><input type="tel" name="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors" placeholder="+91 98765 43210"></div>
+<div><label class="block text-sm font-medium text-gray-700 mb-2">Email</label><input type="email" name="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors" placeholder="john@example.com"></div>
+<div><label class="block text-sm font-medium text-gray-700 mb-2">Subject</label><select name="subject" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors"><option value="">Select a subject</option><option value="order">Place an Order</option><option value="bulk">Bulk/Corporate Order</option><option value="query">Product Query</option><option value="feedback">Feedback</option><option value="other">Other</option></select></div>
+<div><label class="block text-sm font-medium text-gray-700 mb-2">Message</label><textarea name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-tbh-gold transition-colors resize-none" placeholder="Tell us what you need..."></textarea></div>
+<button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-semibold text-lg flex items-center justify-center gap-2"><i data-lucide="send" class="w-5 h-5"></i><span>Send via WhatsApp</span></button>
+</form>
+</div>
+</div>
+</div>
+</section>
 
-        // Cart state
-        let cart = [];
+<footer class="bg-tbh-dark text-white py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+<div class="sm:col-span-2 lg:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 rounded-full bg-tbh-gold/20 flex items-center justify-center border-2 border-tbh-gold"><span class="text-tbh-gold font-bold text-lg">TBH</span></div>
+<div><p class="font-bold tracking-widest uppercase text-sm">To Be Honest</p></div>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">Real ingredients. Nothing hidden. Vacuum cooked vegetable snacks that are as honest as they are delicious.</p>
+<div class="flex gap-4">
+<a href="https://www.instagram.com/tobehonestfoods" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-tbh-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+<a href="https://wa.me/917521900880" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+<a href="https://www.tobehonest.in" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"><i data-lucide="globe" class="w-5 h-5"></i></a>
+</div>
+</div>
+<div>
+<h4 class="font-semibold mb-6 text-tbh-gold">Quick Links</h4>
+<ul class="space-y-3">
+<li><a href="#products" class="text-gray-400 hover:text-white transition-colors text-sm">Shop All</a></li>
+<li><a href="#story" class="text-gray-400 hover:text-white transition-colors text-sm">Our Story</a></li>
+<li><a href="#why-tbh" class="text-gray-400 hover:text-white transition-colors text-sm">Why TBH</a></li>
+<li><a href="#reviews" class="text-gray-400 hover:text-white transition-colors text-sm">Reviews</a></li>
+<li><a href="#contact" class="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold mb-6 text-tbh-gold">Our Flavors</h4>
+<ul class="space-y-3">
+<li><a href="#products" onclick="scrollToProduct('golden')" class="text-gray-400 hover:text-white transition-colors text-sm">Golden Sweet Potato</a></li>
+<li><a href="#products" onclick="scrollToProduct('purple')" class="text-gray-400 hover:text-white transition-colors text-sm">Purple Sweet Potato</a></li>
+<li><a href="#products" onclick="scrollToProduct('chickpea')" class="text-gray-400 hover:text-white transition-colors text-sm">Tangy Chickpea</a></li>
+<li><a href="#products" onclick="scrollToProduct('jackfruit')" class="text-gray-400 hover:text-white transition-colors text-sm">Ripe Jackfruit</a></li>
+<li><a href="#products" onclick="scrollToProduct('banana')" class="text-gray-400 hover:text-white transition-colors text-sm">Sweet Ripe Banana</a></li>
+<li><a href="#products" onclick="scrollToProduct('mixed')" class="text-gray-400 hover:text-white transition-colors text-sm">Mixed Sweet Potato</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold mb-6 text-tbh-gold">Contact</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-gray-400 text-sm"><i data-lucide="phone" class="w-4 h-4 text-tbh-gold"></i><a href="tel:+917521900880" class="hover:text-white transition-colors">+91 75219 00880</a></li>
+<li class="flex items-center gap-3 text-gray-400 text-sm"><i data-lucide="mail" class="w-4 h-4 text-tbh-gold"></i><a href="mailto:hello@tobehonest.in" class="hover:text-white transition-colors">hello@tobehonest.in</a></li>
+<li class="flex items-center gap-3 text-gray-400 text-sm"><i data-lucide="map-pin" class="w-4 h-4 text-tbh-gold"></i><span>Kanpur, Uttar Pradesh, India</span></li>
+</ul>
+<div class="mt-6 p-4 bg-tbh-gold/10 rounded-xl border border-tbh-gold/20">
+<p class="text-xs text-tbh-gold font-medium mb-2">Response Time</p>
+<p class="text-sm text-gray-300">We typically respond within 15 minutes on WhatsApp during business hours.</p>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-gray-500 text-sm">&copy; 2024 To Be Honest Foods. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
+<a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Terms of Service</a>
+<a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Shipping Info</a>
+</div>
+</div>
+</div>
+</footer>
 
-        // Loading screen
-        window.addEventListener('load', () => {
-            const loaderBar = document.getElementById('loader-bar');
-            const loader = document.getElementById('loader');
-            const pageContent = document.getElementById('page-content');
+<a href="https://wa.me/917521900880?text=Hi%20TBH!%20I%20want%20to%20order%20some%20crunchies" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl floating-whatsapp transition-all hover:scale-110 group" aria-label="Order on WhatsApp">
+<div class="absolute -top-12 right-0 bg-white text-gray-800 text-xs font-semibold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+Order on WhatsApp
+<div class="absolute bottom-0 right-6 translate-y-1/2 rotate-45 w-2 h-2 bg-white"></div>
+</div>
+<i data-lucide="message-circle" class="w-6 h-6"></i>
+</a>
 
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += Math.random() * 30;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        loader.classList.add('hidden');
-                        pageContent.classList.add('loaded');
-                        initAnimations();
-                    }, 500);
-                }
-                loaderBar.style.width = progress + '%';
-            }, 200);
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-tbh-dark text-white px-6 py-3 rounded-full shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 pointer-events-none">
+<i data-lucide="check-circle" class="w-5 h-5 text-tbh-gold"></i>
+<span id="toastMessage">Added to cart!</span>
+</div>
+
+<script>
+// ============================================
+// PRODUCT DATA - REAL TBH PRODUCTS & PRICING
+// ============================================
+const products = [
+    {
+        id: 'golden',
+        name: 'Golden Sweet Potato',
+        subtitle: 'with Peri-Peri',
+        price: 105,
+        originalPrice: 110,
+        weight: '75g',
+        category: 'spicy',
+        color: 'tbh-gold',
+        bgColor: 'bg-yellow-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Golden-Sweet-Potato-with-Peri-Peri.webp?v=1702999280',
+        description: 'Crispy golden sweet potato slices tossed in bold Peri-Peri spice. Smoky, spicy, and absolutely addictive.',
+        tags: ['Spicy', 'Gluten-Free', 'Vegan'],
+        badge: 'Bestseller'
+    },
+    {
+        id: 'purple',
+        name: 'Purple Sweet Potato',
+        subtitle: 'with Pani Puri Masala',
+        price: 90,
+        originalPrice: 110,
+        weight: '75g',
+        category: 'tangy',
+        color: 'tbh-purple',
+        bgColor: 'bg-purple-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Purple-Sweet-Potato-with-Pani-Puri-Masala.webp?v=1702999280',
+        description: 'Vibrant purple sweet potato with authentic Pani Puri masala. Tangy, chatpata, and totally unique.',
+        tags: ['Tangy', 'Gluten-Free', 'Vegan'],
+        badge: 'New'
+    },
+    {
+        id: 'chickpea',
+        name: 'Tangy Chickpea',
+        subtitle: 'with Chilli & Lime',
+        price: 120,
+        originalPrice: 135,
+        weight: '110g',
+        category: 'tangy',
+        color: 'tbh-coral',
+        bgColor: 'bg-orange-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Tangy-Chickpea-with-Chilli-and-Lime.webp?v=1702999280',
+        description: 'Protein-packed chickpeas with a zesty chilli-lime kick. Crunchy, tangy, and satisfying.',
+        tags: ['High Protein', 'Gluten-Free', 'Vegan'],
+        badge: null
+    },
+    {
+        id: 'jackfruit',
+        name: 'Ripe Jackfruit',
+        subtitle: 'with Chilli Mango',
+        price: 65,
+        originalPrice: 69,
+        weight: '35g',
+        category: 'spicy',
+        color: 'tbh-jackfruit',
+        bgColor: 'bg-amber-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Ripe-Jackfruit-with-Chilli-Mango.webp?v=1702999280',
+        description: 'Sweet ripe jackfruit meets spicy mango powder. A flavor explosion you have never tasted before.',
+        tags: ['Sweet & Spicy', 'Gluten-Free', 'Vegan'],
+        badge: 'Trending'
+    },
+    {
+        id: 'banana',
+        name: 'Sweet Ripe Banana',
+        subtitle: 'with Amchur & Chilli',
+        price: 65,
+        originalPrice: 69,
+        weight: '40g',
+        category: 'classic',
+        color: 'tbh-banana',
+        bgColor: 'bg-yellow-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Sweet-Ripe-Banana-with-Amchur-and-Chilli.webp?v=1702999280',
+        description: 'Naturally sweet banana chips with a surprising amchur-chilli twist. Sweet, sour, and spicy in every bite.',
+        tags: ['Classic', 'Gluten-Free', 'Vegan'],
+        badge: null
+    },
+    {
+        id: 'mixed',
+        name: 'Mixed Sweet Potato',
+        subtitle: 'with Rock Salt & Pepper',
+        price: 65,
+        originalPrice: 69,
+        weight: '75g',
+        category: 'classic',
+        color: 'tbh-sage',
+        bgColor: 'bg-green-50',
+        image: 'https://cdn.shopify.com/s/files/1/0606/0707/1383/files/Mixed-Sweet-Potato-with-Rock-Salt-and-Pepper.webp?v=1702999280',
+        description: 'A beautiful mix of golden and purple sweet potato with Himalayan rock salt and cracked black pepper.',
+        tags: ['Classic', 'Gluten-Free', 'Vegan'],
+        badge: null
+    }
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+// ============================================
+// LENIS SMOOTH SCROLL
+// ============================================
+const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    direction: 'vertical',
+    gestureDirection: 'vertical',
+    smooth: true,
+    smoothTouch: false,
+    touchMultiplier: 2
+});
+
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
+
+// ============================================
+// CUSTOM CURSOR
+// ============================================
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+
+if (cursorDot && cursorRing && !window.matchMedia('(pointer: coarse)').matches) {
+    document.addEventListener('mousemove', (e) => {
+        cursorDot.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+        cursorRing.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+    });
+
+    document.querySelectorAll('a, button, .product-card, input, textarea, select').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursorRing.style.width = '60px';
+            cursorRing.style.height = '60px';
+            cursorRing.style.borderColor = 'rgba(212, 168, 67, 0.8)';
+            cursorDot.style.transform = `translate(${parseInt(cursorDot.style.transform?.split('(')[1]) || 0}px, ${parseInt(cursorDot.style.transform?.split(',')[1]) || 0}px) scale(1.5)`;
         });
-
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('nav-scrolled');
-            } else {
-                navbar.classList.remove('nav-scrolled');
-            }
+        el.addEventListener('mouseleave', () => {
+            cursorRing.style.width = '40px';
+            cursorRing.style.height = '40px';
+            cursorRing.style.borderColor = 'rgba(212, 168, 67, 0.5)';
+            cursorDot.style.transform = cursorDot.style.transform.replace('scale(1.5)', 'scale(1)');
         });
+    });
+}
 
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+// ============================================
+// NAVBAR SCROLL EFFECT
+// ============================================
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
 
-        // Cart functions
-        function toggleCart() {
-            const sidebar = document.getElementById('cart-sidebar');
-            const overlay = document.getElementById('cart-overlay');
-            const isOpen = !sidebar.classList.contains('translate-x-full');
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 100) {
+        navbar.classList.add('bg-white/90', 'backdrop-blur-lg', 'shadow-sm');
+    } else {
+        navbar.classList.remove('bg-white/90', 'backdrop-blur-lg', 'shadow-sm');
+    }
+    lastScroll = currentScroll;
+}, { passive: true });
 
-            if (isOpen) {
-                sidebar.classList.add('translate-x-full');
-                overlay.classList.add('hidden');
-            } else {
-                sidebar.classList.remove('translate-x-full');
-                overlay.classList.remove('hidden');
-            }
-        }
+// ============================================
+// MOBILE MENU
+// ============================================
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const isOpen = menu.classList.contains('translate-x-0');
+    if (isOpen) {
+        menu.classList.add('translate-x-full');
+        menu.classList.remove('translate-x-0');
+        document.body.style.overflow = '';
+    } else {
+        menu.classList.remove('translate-x-full');
+        menu.classList.add('translate-x-0');
+        document.body.style.overflow = 'hidden';
+    }
+}
 
-        function addToCart(name, price, image) {
-            const existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ name, price, image, qty: 1 });
-            }
-            updateCartUI();
-            showToast(name + ' added to cart!');
-        }
+function closeMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.add('translate-x-full');
+    menu.classList.remove('translate-x-0');
+    document.body.style.overflow = '';
+}
 
-        function removeFromCart(name) {
-            cart = cart.filter(item => item.name !== name);
-            updateCartUI();
-        }
+// ============================================
+// SCROLL TO SECTION
+// ============================================
+function scrollToSection(id) {
+    lenis.scrollTo('#' + id, { offset: -80 });
+}
 
-        function updateQty(name, delta) {
-            const item = cart.find(item => item.name === name);
-            if (item) {
-                item.qty += delta;
-                if (item.qty <= 0) {
-                    removeFromCart(name);
-                    return;
-                }
-            }
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const cartItems = document.getElementById('cart-items');
-            const cartCount = document.getElementById('cart-count');
-            const cartFooter = document.getElementById('cart-footer');
-            const cartTotal = document.getElementById('cart-total');
-
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-            cartCount.textContent = totalQty;
-
-            if (cart.length === 0) {
-                cartItems.innerHTML = `
-                    <div class="text-center text-gray-500 py-12">
-                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-30"></i>
-                        <p>Your cart is empty</p>
-                        <button onclick="toggleCart(); scrollToProducts()" class="mt-4 text-phab-teal font-semibold hover:underline">Start Shopping</button>
-                    </div>
-                `;
-                cartFooter.style.display = 'none';
-            } else {
-                cartItems.innerHTML = cart.map(item => `
-                    <div class="flex gap-4 items-center bg-gray-900/50 p-4 rounded-2xl border border-gray-800">
-                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl" onerror="this.src='https://via.placeholder.com/64?text=Phab'">
-                        <div class="flex-1 min-w-0">
-                            <div class="font-semibold text-sm truncate">${item.name}</div>
-                            <div class="text-phab-teal font-bold">Rs.${item.price}</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="updateQty('${item.name}', -1)" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
-                                <i data-lucide="minus" class="w-4 h-4"></i>
-                            </button>
-                            <span class="w-6 text-center font-bold">${item.qty}</span>
-                            <button onclick="updateQty('${item.name}', 1)" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <button onclick="removeFromCart('${item.name}')" class="p-2 hover:bg-gray-800 rounded-lg transition-colors">
-                            <i data-lucide="trash-2" class="w-4 h-4 text-gray-500"></i>
-                        </button>
-                    </div>
-                `).join('');
-                cartFooter.style.display = 'block';
-                cartTotal.textContent = 'Rs.' + totalPrice;
-            }
-
-            lucide.createIcons();
-        }
-
-        function checkout() {
-            if (cart.length === 0) return;
-            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-            const items = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
-            const message = `Hello Phab Team! I would like to order: ${items}. Total: Rs.${totalPrice}`;
-            window.open(`https://wa.me/917521900880?text=${encodeURIComponent(message)}`, '_blank');
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            toastMessage.textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
+function scrollToProduct(productId) {
+    scrollToSection('products');
+    setTimeout(() => {
+        const element = document.getElementById('product-' + productId);
+        if (element) {
+            lenis.scrollTo(element, { offset: -120 });
+            element.classList.add('ring-4', 'ring-tbh-gold', 'ring-offset-4');
             setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+                element.classList.remove('ring-4', 'ring-tbh-gold', 'ring-offset-4');
+            }, 2000);
         }
+    }, 500);
+}
 
-        // Category filter
-        const categoryBtns = document.querySelectorAll('.category-btn');
-        const productCards = document.querySelectorAll('.product-card');
+// ============================================
+// PRODUCT RENDERING
+// ============================================
+function renderProducts(filter = 'all') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
 
-        categoryBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                categoryBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+    grid.innerHTML = filtered.map(product => `
+        <div id="product-${product.id}" class="product-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-gray-100 section-reveal">
+            <div class="relative ${product.bgColor} aspect-square overflow-hidden">
+                <img src="${product.image}" alt="${product.name}" class="product-img w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600&q=80'">
+                ${product.badge ? `<div class="absolute top-4 left-4 bg-tbh-dark text-tbh-gold px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase animate-pulse">${product.badge}</div>` : ''}
+                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-semibold text-gray-700">${product.weight}</div>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                <button onclick="addToCart('${product.id}')" class="absolute bottom-4 right-4 bg-tbh-dark text-white p-3 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-tbh-gold hover:scale-110 shadow-lg" aria-label="Add to cart">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex flex-wrap gap-2 mb-3">
+                    ${product.tags.map(tag => `<span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-md">${tag}</span>`).join('')}
+                </div>
+                <h3 class="font-display font-bold text-xl text-tbh-dark mb-1">${product.name}</h3>
+                <p class="text-sm text-${product.color} font-medium mb-3">${product.subtitle}</p>
+                <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-2xl font-bold text-tbh-dark">Rs. ${product.price}</span>
+                        <span class="text-sm text-gray-400 line-through">Rs. ${product.originalPrice}</span>
+                    </div>
+                    <button onclick="addToCart('${product.id}')" class="btn-primary px-4 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2 hover:shadow-lg transition-all">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
 
-                const category = btn.dataset.category;
-                productCards.forEach(card => {
-                    if (category === 'all' || card.dataset.category === category) {
-                        card.style.display = 'block';
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'translateY(0)';
-                        }, 10);
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(20px)';
-                        setTimeout(() => {
-                            card.style.display = 'none';
-                        }, 300);
-                    }
-                });
+    lucide.createIcons();
+    initScrollReveal();
+}
+
+// ============================================
+// PRODUCT FILTERING
+// ============================================
+function filterProducts(category) {
+    currentFilter = category;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === category) {
+            btn.classList.add('active');
+        }
+    });
+
+    // Animate grid out
+    const grid = document.getElementById('productsGrid');
+    gsap.to(grid.children, {
+        opacity: 0,
+        y: 20,
+        duration: 0.3,
+        stagger: 0.05,
+        onComplete: () => {
+            renderProducts(category);
+            gsap.from(grid.children, {
+                opacity: 0,
+                y: 20,
+                duration: 0.4,
+                stagger: 0.08,
+                ease: 'power2.out'
             });
-        });
-
-        // Scroll to products
-        function scrollToProducts() {
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
         }
+    });
+}
 
-        // Video modal
-        function openVideoModal() {
-            const modal = document.getElementById('video-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+// ============================================
+// CART FUNCTIONALITY
+// ============================================
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existing = cart.find(item => item.id === productId);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    updateCart();
+    showToast(`${product.name} added to cart!`);
+
+    // Animate cart badge
+    const badge = document.getElementById('cartBadge');
+    gsap.fromTo(badge, { scale: 1.5 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCart();
+}
+
+function updateQuantity(productId, delta) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            updateCart();
         }
+    }
+}
 
-        function closeVideoModal() {
-            const modal = document.getElementById('video-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+function updateCart() {
+    const cartItems = document.getElementById('cartItems');
+    const cartFooter = document.getElementById('cartFooter');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartBadge = document.getElementById('cartBadge');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartTotal = document.getElementById('cartTotal');
+    const whatsappCheckoutBtn = document.getElementById('whatsappCheckoutBtn');
 
-        // Close modal on escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeVideoModal();
-                const sidebar = document.getElementById('cart-sidebar');
-                if (!sidebar.classList.contains('translate-x-full')) {
-                    toggleCart();
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    if (totalItems > 0) {
+        cartBadge.classList.remove('hidden');
+        cartBadge.textContent = totalItems;
+        cartFooter.classList.remove('hidden');
+        emptyCart.classList.add('hidden');
+        cartSubtotal.textContent = `Rs. ${subtotal}`;
+        cartTotal.textContent = `Rs. ${subtotal}`;
+
+        const orderText = cart.map(item => `${item.name} (${item.quantity}x)`).join(', ');
+        whatsappCheckoutBtn.href = `https://wa.me/917521900880?text=Hi%20TBH!%20I%20want%20to%20order:%20${encodeURIComponent(orderText)}.%20Total:%20Rs.${subtotal}`;
+
+        cartItems.innerHTML = cart.map(item => `
+            <div class="flex gap-4 bg-gray-50 rounded-2xl p-4 transition-all hover:bg-gray-100">
+                <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 ${item.bgColor}">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-semibold text-tbh-dark text-sm truncate">${item.name}</h4>
+                    <p class="text-xs text-gray-500 mb-2">${item.subtitle} &middot; ${item.weight}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1 bg-white rounded-lg border border-gray-200 shadow-sm">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="quantity-btn w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-l-lg transition-colors" aria-label="Decrease quantity">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="w-8 text-center text-sm font-semibold">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="quantity-btn w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-r-lg transition-colors" aria-label="Increase quantity">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                        <span class="font-bold text-tbh-dark">Rs. ${item.price * item.quantity}</span>
+                    </div>
+                </div>
+                <button onclick="removeFromCart('${item.id}')" class="text-gray-400 hover:text-red-500 transition-colors self-start p-1 hover:bg-red-50 rounded-full" aria-label="Remove item">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+            </div>
+        `).join('');
+    } else {
+        cartBadge.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+        emptyCart.classList.remove('hidden');
+        cartItems.innerHTML = '';
+    }
+
+    lucide.createIcons();
+}
+
+function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    const isOpen = sidebar.classList.contains('open');
+
+    if (isOpen) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    } else {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3000);
+}
+
+// ============================================
+// CONTACT FORM
+// ============================================
+function handleContactSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+
+    const firstName = formData.get('firstName');
+    const lastName = formData.get('lastName');
+    const phone = formData.get('phone');
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+
+    const subjectMap = {
+        'order': 'Place an Order',
+        'bulk': 'Bulk/Corporate Order',
+        'query': 'Product Query',
+        'feedback': 'Feedback',
+        'other': 'Other'
+    };
+
+    const text = `Hi TBH!%0A%0AName: ${firstName} ${lastName}%0APhone: ${phone}%0AEmail: ${email || 'N/A'}%0ASubject: ${subjectMap[subject]}%0A%0AMessage:%0A${message}`;
+
+    window.open(`https://wa.me/917521900880?text=${text}`, '_blank');
+    form.reset();
+    showToast('Message sent! Opening WhatsApp...');
+}
+
+// ============================================
+// HERO SPOTLIGHT EFFECT
+// ============================================
+const heroSpotlight = document.getElementById('heroSpotlight');
+if (heroSpotlight) {
+    document.addEventListener('mousemove', (e) => {
+        const rect = heroSpotlight.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        heroSpotlight.style.setProperty('--x', x + '%');
+        heroSpotlight.style.setProperty('--y', y + '%');
+    });
+}
+
+// ============================================
+// GSAP SCROLL ANIMATIONS
+// ============================================
+function initScrollReveal() {
+    gsap.utils.toArray('.section-reveal').forEach((element) => {
+        gsap.fromTo(element, 
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
                 }
             }
-        });
+        );
+    });
+}
 
-        // Scroll reveal animations
-        function initAnimations() {
-            const revealSections = document.querySelectorAll('.reveal-section');
+// Hero entrance animations
+gsap.from('#hero h1', { 
+    opacity: 0, 
+    y: 60, 
+    duration: 1.2, 
+    ease: 'power3.out', 
+    delay: 0.2 
+});
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            });
+gsap.from('#hero p', { 
+    opacity: 0, 
+    y: 40, 
+    duration: 1, 
+    ease: 'power3.out', 
+    delay: 0.4 
+});
 
-            revealSections.forEach(section => {
-                observer.observe(section);
-            });
+gsap.from('#hero .flex-wrap', { 
+    opacity: 0, 
+    y: 30, 
+    duration: 0.8, 
+    ease: 'power3.out', 
+    delay: 0.6 
+});
 
-            // GSAP animations
-            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
+gsap.from('#hero .relative.hidden', { 
+    opacity: 0, 
+    scale: 0.9, 
+    duration: 1.2, 
+    ease: 'power3.out', 
+    delay: 0.3 
+});
 
-                // Hero text stagger
-                gsap.from('#hero h1 span', {
-                    y: 100,
-                    opacity: 0,
-                    duration: 1,
-                    stagger: 0.15,
-                    ease: 'power4.out'
-                });
+// Hero parallax
+gsap.to('#heroProductImg', {
+    yPercent: 20,
+    ease: 'none',
+    scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+    }
+});
 
-                // Hero image float
-                gsap.from('#hero img', {
-                    scale: 0.8,
-                    opacity: 0,
-                    duration: 1.2,
-                    delay: 0.5,
-                    ease: 'power4.out'
-                });
+// Feature cards stagger
+gsap.from('.feature-card', {
+    opacity: 0,
+    y: 50,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+    scrollTrigger: {
+        trigger: '#why-tbh',
+        start: 'top 70%'
+    }
+});
 
-                // Product cards stagger
-                gsap.from('.product-card', {
-                    scrollTrigger: {
-                        trigger: '#product-grid',
-                        start: 'top 80%'
-                    },
-                    y: 60,
-                    opacity: 0,
-                    duration: 0.8,
-                    stagger: 0.1,
-                    ease: 'power3.out'
-                });
+// Testimonial cards stagger
+gsap.from('.testimonial-card', {
+    opacity: 0,
+    y: 40,
+    duration: 0.7,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: {
+        trigger: '#reviews',
+        start: 'top 70%'
+    }
+});
 
-                // Nutrition cards
-                gsap.from('.tilt-card', {
-                    scrollTrigger: {
-                        trigger: '#nutrition',
-                        start: 'top 70%'
-                    },
-                    y: 50,
-                    opacity: 0,
-                    duration: 0.6,
-                    stagger: 0.1,
-                    ease: 'power3.out'
-                });
-            }
-        }
+// Stats counter animation
+gsap.from('#story .text-3xl', {
+    textContent: 0,
+    duration: 2,
+    ease: 'power1.out',
+    snap: { textContent: 1 },
+    scrollTrigger: {
+        trigger: '#story',
+        start: 'top 70%'
+    }
+});
 
-        // 3D Tilt effect on cards
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (y - centerY) / 20;
-                const rotateY = (centerX - x) / 20;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
+// Marquee speed adjustment on scroll
+let marqueeSpeed = 1;
+lenis.on('scroll', ({ velocity }) => {
+    const track = document.querySelector('.marquee-track');
+    if (track) {
+        const speed = Math.min(3, 1 + Math.abs(velocity) * 0.01);
+        track.style.animationDuration = (30 / speed) + 's';
+    }
+});
 
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-            });
-        });
+// ============================================
+// INITIALIZATION
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    renderProducts();
+    initScrollReveal();
 
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#') && href.length > 1) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(href);
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                    mobileMenu.classList.add('hidden');
+                    lenis.scrollTo(target, { offset: -80 });
                 }
-            });
+            }
         });
+    });
 
-        // Parallax effect on blobs
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            document.querySelectorAll('.blob').forEach((blob, index) => {
-                const speed = 0.5 + index * 0.2;
-                blob.style.transform = `translateY(${scrolled * speed}px)`;
-            });
-        });
-    </script>
+    // Keyboard accessibility for cart
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar.classList.contains('open')) {
+                toggleCart();
+            }
+            closeMobileMenu();
+        }
+    });
+});
+
+// Re-initialize Lucide icons after dynamic content
+window.addEventListener('load', () => {
+    lucide.createIcons();
+});
+
+// Prefers reduced motion
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis.destroy();
+    gsap.globalTimeline.clear();
+}
+</script>
 </body>
 </html>
